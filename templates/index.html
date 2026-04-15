@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Mobility AI — AI-powered route safety prediction with interactive maps, turn-by-turn directions, and ML-based safety analysis.">
+    <title>Smart Mobility AI — SafeRoute Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet Routing Machine CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                </div>
+                <span class="logo-text">SmartMobility<span class="logo-accent">AI</span></span>
+            </div>
+            <div class="header-controls">
+                <div class="header-badge">
+                    <span class="pulse-dot"></span>
+                    ML-Powered
+                </div>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                AI-Powered Route Analysis
+            </div>
+            <h1 class="hero-title">
+                Navigate Smarter.<br>
+                <span class="gradient-text">Travel Safer.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Our machine learning model analyzes traffic density, crime rates, street lighting, and accident history to predict the safest route — visualized on an interactive map with turn-by-turn directions.
+            </p>
+        </section>
+
+        <!-- Route Finder Card -->
+        <section class="finder-card" id="finder-card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Find Safe Route
+                </h2>
+                <p class="card-desc">Enter your journey details to get AI-analyzed routes with live map</p>
+            </div>
+
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <div class="input-icon source-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="4"/></svg>
+                    </div>
+                    <input type="text" id="source" placeholder="Enter source location (e.g. MG Road, Bengaluru)" autocomplete="off">
+                    <label class="input-label" for="source">Source</label>
+                    <button class="locate-btn" id="locate-source" title="Use my location">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                    </button>
+                </div>
+
+                <div class="route-connector">
+                    <div class="connector-line"></div>
+                    <button class="swap-btn" id="swap-btn" title="Swap locations">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+                    </button>
+                </div>
+
+                <div class="input-wrapper">
+                    <div class="input-icon dest-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <input type="text" id="destination" placeholder="Enter destination (e.g. Whitefield, Bengaluru)" autocomplete="off">
+                    <label class="input-label" for="destination">Destination</label>
+                </div>
+            </div>
+
+            <!-- Autocomplete suggestions -->
+            <div class="autocomplete-dropdown" id="source-suggestions"></div>
+            <div class="autocomplete-dropdown" id="dest-suggestions"></div>
+
+            <!-- Route Mode Selection -->
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="safe" id="mode-safe">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Safest</span>
+                </button>
+                <button class="mode-btn" data-mode="balanced" id="mode-balanced">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+                    <span>Balanced</span>
+                </button>
+                <button class="mode-btn" data-mode="fast" id="mode-fast">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <span>Fastest</span>
+                </button>
+            </div>
+
+            <!-- Travel Mode Selection -->
+            <div class="travel-mode-bar">
+                <button class="travel-btn active" data-travel="driving" title="Driving">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="22" height="12" rx="3"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M5 6l2-4h10l2 4"/></svg>
+                    <span class="travel-label">Drive</span>
+                </button>
+                <button class="travel-btn" data-travel="walking" title="Walking">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2"/><path d="M14 7l-2 4-3 1 1 5 2 5M10 11l-2 2-2 1"/><path d="M14 17l2 5"/></svg>
+                    <span class="travel-label">Walk</span>
+                </button>
+                <button class="travel-btn" data-travel="cycling" title="Cycling">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l6-10h4l2 10"/><path d="M12 6l-2 4"/></svg>
+                    <span class="travel-label">Cycle</span>
+                </button>
+            </div>
+
+            <button class="btn-analyze" id="btn-analyze" onclick="analyzeRoute()">
+                <span class="btn-text">Analyze Routes</span>
+                <span class="btn-loader" id="btn-loader">
+                    <svg width="20" height="20" viewBox="0 0 24 24" class="spinner"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg>
+                </span>
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section" id="map-section">
+            <div class="map-header">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                    Interactive Route Map
+                </h2>
+                <div class="map-controls">
+                    <button class="map-ctrl-btn" id="map-fullscreen-btn" title="Fullscreen">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                        Fullscreen
+                    </button>
+                </div>
+            </div>
+            <div class="map-wrapper" id="map-wrapper">
+                <div id="leaflet-map" class="leaflet-map"></div>
+            </div>
+        </section>
+
+        <!-- Directions Panel -->
+        <section class="directions-panel" id="directions-panel">
+            <div class="directions-header">
+                <h2 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Turn-by-Turn Directions
+                </h2>
+                <div class="route-summary" id="route-summary"></div>
+            </div>
+            <div class="directions-list" id="directions-list"></div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section">
+            <div class="recommendation-banner" id="recommendation-banner">
+                <div class="rec-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="rec-text">
+                    <span class="rec-label">AI Recommendation</span>
+                    <span class="rec-route" id="rec-route">—</span>
+                </div>
+            </div>
+            <div class="routes-grid" id="routes-grid"></div>
+            <div class="journey-info" id="journey-info">
+                <div class="journey-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span id="journey-from">—</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <div class="journey-chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span id="journey-to">—</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Alerts Section -->
+        <section class="alerts-section" id="alerts-section">
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Live Safety Alerts
+                <span class="alert-count" id="alert-count">4</span>
+            </h2>
+            <div class="alerts-grid" id="alerts-grid"></div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon traffic-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg>
+                </div>
+                <h3>Traffic Analysis</h3>
+                <p>Real-time traffic density scoring with live map integration</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon crime-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Crime Data</h3>
+                <p>Area crime rate integration for comprehensive safety assessment</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon light-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2v1M4.22 4.22l.71.71M1 12h1M4.22 19.78l.71-.71M20 12h1M19.78 4.22l-.71.71M19.78 19.78l-.71-.71"/><circle cx="12" cy="12" r="5"/></svg>
+                </div>
+                <h3>Street Lighting</h3>
+                <p>Illumination quality assessment for night-time safety</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon accident-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <h3>Accident History</h3>
+                <p>Historical accident data powers predictive risk scoring</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Emergency SOS Floating Button -->
+    <button class="sos-btn" id="sos-btn" title="Emergency SOS">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>SOS</span>
+    </button>
+
+    <!-- Emergency Modal -->
+    <div class="modal-backdrop" id="sos-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Emergency Services
+                </h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <a href="tel:112" class="emergency-btn emergency-main">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <div>
+                        <strong>Emergency &mdash; 112</strong>
+                        <span>All emergency services</span>
+                    </div>
+                </a>
+                <a href="tel:100" class="emergency-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <div>
+                        <strong>Police &mdash; 100</strong>
+                        <span>Report crime or accident</span>
+                    </div>
+                </a>
+                <a href="tel:102" class="emergency-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    <div>
+                        <strong>Ambulance &mdash; 102</strong>
+                        <span>Medical emergency</span>
+                    </div>
+                </a>
+                <a href="tel:101" class="emergency-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <div>
+                        <strong>Fire &mdash; 101</strong>
+                        <span>Fire department</span>
+                    </div>
+                </a>
+                <button class="emergency-btn find-hospital-btn" id="find-hospital-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div>
+                        <strong>Find Nearest Hospital</strong>
+                        <span>Opens map search for hospitals near you</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Powered by <strong>Random Forest Classifier</strong> &middot; OpenStreetMap &middot; Smart Mobility AI &copy; 2026</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet Routing Machine -->
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[
+    {"name": "Route A", "traffic": 3, "crime": 2, "lighting": 1, "accidents": 2},
+    {"name": "Route B", "traffic": 6, "crime": 5, "lighting": 0, "accidents": 5},
+    {"name": "Route C", "traffic": 8, "crime": 7, "lighting": 0, "accidents": 6}
+]
